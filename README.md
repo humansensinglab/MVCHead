@@ -18,7 +18,7 @@
 
 ---
 
-<img src="docs/Teaser.jpeg" width="90%"/>
+<img src="docs/Teasor.jpeg" width="90%"/>
 
 <strong> MVCHead achieves state-of-the-art for unconditional generation of high fidelity, multi-view consistent 3D Gaussian head avatars in minimal resource setting, without requiring intermediate views, or even 3D data. The generated Gaussian heads capture complex textures and fine facial micro-structure, including wrinkles, hair wisps, ear rims, lip contours, skin blemishes, eyes, and accessories.</strong>
 </div>
