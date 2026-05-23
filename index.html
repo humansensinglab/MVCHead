@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="MVCHead generates high-fidelity, multi-view consistent 3D Gaussian head avatars from 
+                                    random 2D internet images alone — no 3D data, multi-view captures, or studio rigs. CVPR 2026.">
+  <meta name="keywords" content="3D Gaussian Head Avatars, Multi-view Consistency, State Space Models, Mamba, MVCHead, 3D Generation, Face Synthesis, CVPR 2026">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation (CVPR 2026)</title>
+
+  <meta property="og:title" content="MVCHead — Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation">
+  <meta property="og:description" content="3D head avatars from random internet images — no 3D, no multi-view, no studio, no view synthesis. CVPR 2026.">
+  <meta property="og:image" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://humansensinglab.github.io/MVCHead/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Project Styles -->
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-badge">CVPR 2026</div>
+  <h1>Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation</h1>
+  <p class="subtitle">3D Head Avatars from Random Internet Images — no 3D, no multi-view, no studio, no view synthesis at any stage of training or inference.</p>
+
+  <!-- Authors -->
+  <div class="authors">
+    <span><a href="https://aviralchharia.github.io" target="_blank">Aviral Chharia</a><sup>1</sup></span>
+    <span><a href="https://www.cs.cmu.edu/~ftorre/" target="_blank">Fernando De la Torre</a><sup>1</sup></span>
+  </div>
+  <div class="affiliation">
+    <sup>1</sup>Carnegie Mellon University
+  </div>
+
+
+<div class="org-logos">
+  <a href="https://www.ri.cmu.edu" target="_blank" rel="noopener">
+    <img src="static/images/ri-cmu.png" alt="CMU Robotics Institute">
+  </a>
+  <a href="https://www.humansensing.cs.cmu.edu" target="_blank" rel="noopener">
+    <img src="static/images/ri-hsl.png" alt="Human Sensing Lab">
+  </a>
+</div>
+
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <a href="#" class="btn btn-primary" onclick="openPDF('static/pdfs/paper.pdf','Main Paper');return false;">
+      <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+    </a>
+    <a href="#" class="btn">
+      <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+    </a>
+    <a href="#demo" class="btn">
+      <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
+    </a>
+    <a href="https://github.com/humansensinglab/MVCHead" target="_blank" class="btn">
+      <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+    </a>
+    <a href="#" class="btn btn-disabled">
+      <span class="icon"><i class="fas fa-file-alt"></i></span><span>Suppl (Coming Soon)</span>
+    </a>
+    <a href="#" class="btn btn-disabled">
+      <span class="icon"><i class="fas fa-database"></i></span><span>Dataset (Coming Soon)</span>
+    </a>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="tldr">
+    <strong>TL;DR</strong> &mdash; MVCHead generates high-fidelity, multi-view consistent 3D Gaussian head avatars from random 2D images alone in a real time single forward pass, without any 3D supervision, multi-view captures, studio rigs, or intermediate view synthesis.
+  </div>
+
+  <!-- Teaser -->
+  <div class="figure fig-medium" style="margin-top:48px;">
+    <img src="static/images/teaser.jpg" alt="Method overview">
+    <div class="figure-caption"><strong>Figure 1.</strong> The generated Gaussian heads by MVCHead capture complex textures and fine facial 
+      micro-structure, including wrinkles, hair wisps, ear rims, lip contours, skin blemishes, eyes, and accessories.</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card fade-in">
+      <div class="stat-number">3.94</div>
+      <div class="stat-label">FID on FFHQ-C<br>SOTA Perceptual Realism</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number">Real-time</div>
+      <div class="stat-label">Single-shot<br>Inference</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number">240K</div>
+      <div class="stat-label">Gaussians per Avatar<br>Fine Facial Micro-structure</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number">10K</div>
+      <div class="stat-label">3D Head Assets<br>FaceGS-10K Dataset</div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════ ABSTRACT ══════════ -->
+<section>
+  <div class="container fade-in">
+    <div class="section-label">Abstract</div>
+    <h2>Learning 3D Heads Without 3D Data</h2>
+    <p>High-fidelity 3D Gaussian head avatar generation is critical for applications such as AR/VR, 
+      telepresence, and digital humans. Existing methods depend on multi-view datasets, 3D captures, or 
+      intermediate 2D view synthesis. In contrast, we learn both conditional and unconditional 3D head 
+      models from randomly sampled 2D images alone, without using multi-view data, 3D supervision, 
+      or intermediate view generation. We introduce <strong>MVCHead</strong>, a single-shot state space model that 
+      enforces multi-view consistency (MVC) directly in the 3D representation while regressing 3D 
+      Gaussians under these constraints. At its core, we propose a Hierarchical State Space (HiSS) 
+      block that progressively refines Gaussians from coarse to fine, while capturing long-range 
+      dependencies. Within each HiSS block, we modify Mamba's standard unidirectional scan with the 
+      proposed Hierarchical Bi-directional State Scan (HiBiSS) that aligns recurrence with the axes 
+      along which multi-view inconsistencies are strongest. Finally, we design an SE(3) Multi-view 
+      Critic that judges whether a set of self-renders arises from a single underlying 3D configuration, 
+      rewarding cross-view pixel alignment without observing real multi-view pairs. MVCHead achieves 
+      state-of-the-art perceptual quality, surpasses prior methods in both texture and geometric 
+      consistency, and maintains comparable shape consistency. To demonstrate scalability, we release 
+      <strong>FaceGS-10K</strong>, the first large-scale dataset of ready-to-use 3D Gaussian head assets for training 
+      and evaluation of 3D head models.
+</p>
+  </div>
+</section>
+
+<!-- ══════════ DEMO VIDEO ══════════
+<section id="demo">
+  <div class="container fade-in">
+    <div class="section-label">Demo</div>
+    <h2>MVCHead in Action</h2>
+    <p>Short description of the demo.</p>
+    <div class="video-container">
+      <video controls playsinline preload="metadata">
+        <source src="static/videos/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section> -->
+
+
+<!-- ══════════ MOTIVATION (Q&A) ══════════ -->
+<section>
+  <div class="container fade-in">
+    <div class="section-label">Motivation</div>
+    <h2>How does MVCHead differ from broader 3D head generation paradigms?</h2>
+    <div class="qa-block">
+      <p>Prior work on 3D Gaussian head avatars falls into <strong>three categories</strong>, distinguished by their data and supervision requirements:</p>
+      <ul>
+        <li><strong>Optimization-based methods</strong> reconstruct heads from dense studio captures (e.g., NeRSemble, RenderMe-360). High multi-view consistency, but expensive rigs and slow per-subject optimization.</li>
+        <li><strong>Intermediate view synthesis methods</strong> first generate side views via image/video diffusion, then reconstruct a 3DGS. High fidelity, but slow generation and consistency is bottlenecked by the view generator.</li>
+        <li><strong>Feed-forward 3D generators</strong> directly produce 3D Gaussians from a latent code, avoiding per-subject optimization. Fast and scalable, but enforcing multi-view consistency without explicit multi-view supervision remains an open challenge in this paradigm, where the model never observes real multi-view pairs.</li>
+      </ul>
+
+      <div class="figure fig-narrow">
+        <img src="static/images/figure2_paradigms.jpg" alt="Comparison of 3D Gaussian head avatar generation paradigms">
+        <div class="figure-caption"><strong>Figure 2.</strong> Paradigms for 3D Gaussian head avatar generation. <strong>(a)</strong> Optimization-based methods require expensive studio captures. <strong>(b)</strong> Intermediate view synthesis methods generate side views before reconstruction. <strong>(c)</strong> <em>Our paradigm</em> feed-forward generators (including MVCHead) that learn directly from 2D images, with no intermediate generation or 3D data.</div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <h2>Can a model trained without multi-view data match studio-grade consistency?</h2>
+      <p>We measure cross-view consistency using <strong>MEt3R</strong> across the three paradigms:</p>
+      <ul>
+        <li><strong>Studio capture</strong>: the gold standard (high MVC).</li>
+        <li><strong>Intermediate view synthesis</strong>: diffusion-generated side views accumulate inconsistency.</li>
+        <li><strong>MVCHead self-renders</strong>: Approaching studio-grade quality without any 3D supervision.</li>
+      </ul>
+      <p>The key insight: <em>self-renders from any fixed 3D Gaussian model are geometrically consistent by construction</em>. This lets our SE(3) Multi-view Critic learn to distinguish plausible 3D configurations from inconsistent ones.</p>
+
+      <div class="figure fig-wide">
+        <img src="static/images/figure4_mvc_comparison.jpg" alt="MEt3R consistency comparison between studio capture, intermediate view synthesis, and MVCHead self-renders">
+        <div class="figure-caption"><strong>Figure 3.</strong> Self-renders provide a strong MVC prior. Per-pixel consistency maps (dark = consistent, bright = inconsistent) computed via MASt3R correspondences and FeatUp-DINO features. <strong>(a)</strong> NeRSemble (studio capture): MEt3R = 0.207. <strong>(b)</strong> CAP4D (intermediate view synthesis): MEt3R = 0.312. <strong>(c)</strong> MVCHead (Ours): MEt3R = 0.231 approaching studio-grade consistency without any 3D supervision.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ══════════ KEY CONTRIBUTIONS ══════════ -->
+<section>
+  <div class="container-wide fade-in">
+    <div class="section-label">Key Contributions</div>
+    <h2>What We Contribute</h2>
+    <div class="accent-cards">
+      <div class="accent-card">
+        <h4>1. MVCHead Architecture</h4>
+        <p>The first state space model for 3D Gaussian heads. A single-shot, real-time, end-to-end differentiable pipeline that directly predicts 240K Gaussians from a latent code via stacked HiSS blocks;
+           HiBiSS aligns recurrence with the principal axes of multi-view drift reconciling typical view-to-view inconsistencies.</p>
+      </div>
+      <div class="accent-card">
+        <h4>2. SE(3) Multi-view Critic</h4>
+        <p>A learned reward that judges whether a set of self-renders arises from a single underlying 3D configuration. It rewards cross-view pixel alignment <em>without ever observing real multi-view pairs</em>, inducing MVC by design.</p>
+      </div>
+      <div class="accent-card">
+        <h4>3. FaceGS-10K Dataset</h4>
+        <p>First large-scale dataset of ready-to-use 3D Gaussian head assets, independent of any parametric 3D head model. Each asset contains 240K anisotropic Gaussians and 24 renderings at 512&times;512, enabling training, benchmarking, and evaluation of 3D-aware head models.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ METHOD ══════════ -->
+<section>
+  <div class="container-wide fade-in">
+    <div class="section-label">Method</div>
+    <h2>Pipeline Overview</h2>
+    <p>MVCHead takes a latent code and produces a complete set of 3D Gaussians in a single forward pass. 
+      A stack of HiSS blocks progressively refines Gaussians from coarse to fine, while HiBiSS scans 
+      propagate geometric and appearance cues along the principal axes of multi-view drift. The resulting 
+      Gaussians are rasterized and evaluated jointly by an adversarial texture discriminator and our SE(3) 
+      Multi-view Critic, inducing multi-view consistency by design, without any 3D supervision.</p>
+    <div class="figure fig-wide">
+      <img src="static/images/pipeline.png" alt="Pipeline">
+      <div class="figure-caption"><strong>Figure 4.</strong> <strong>Model Architecture. </strong>MVCHead with its key components: 
+        HiSS blocks that hierarchically regress 3D Gaussian parameters (each Gaussian S<sub>l</sub> becomes the anchor A<sub>l</sub> 
+        for the next level S<sub>l+1</sub>), the Hierarchical Bi-directional State Scan (HiBiSS) operating in all four directions, 
+        and the SE(3) Multi-view Critic that enforces MVC.</div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-tag">Stage 1</div>
+        <h4>Hierarchical HiSS Blocks</h4>
+        <p>L stacked HiSS blocks progressively refine Gaussians via anchor-based offsets, growing the Gaussian count per block until a 240K Gaussian budget is reached.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Stage 2</div>
+        <h4>HiBiSS Scanning</h4>
+        <p>Within each block, four directional scans (&larr; &rarr; &uarr; &darr;) align state-space recurrence with the axes where multi-view inconsistency is strongest, enabling anisotropic, pose-aware smoothing.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Stage 3</div>
+        <h4>SE(3) Multi-view Critic</h4>
+        <p>A GTA-augmented ViT evaluates whether self-renders arise from a single 3D configuration, providing a differentiable MVC reward trained as a binary set classifier against latent-mismatched negatives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ RESULTS ══════════ -->
+<section>
+  <div class="container-wide fade-in">
+    <div class="section-label">Results</div>
+    <h2>Experiments and Results</h2>
+    <p>We train MVCHead independently on FFHQ and FFHQ-C following the established experimental protocol, and benchmark against state-of-the-art generative 3D head models. We report perceptual realism (FID, FID<sub>3D</sub>) and three axes of multi-view consistency: shape, texture, and geometric, adapting metrics from MVGBench and MEt3R to provide the first comprehensive quantitative MVC assessment for 3D head avatars.</p>
+
+    <h3>Perceptual Realism (FID)</h3>
+    <p class="table-subtitle">Comparison of FID scores at 512&times;512 resolution. MVCHead achieves state-of-the-art on both benchmarks despite operating in the minimal-resource setting. <sup>&dagger;</sup>Uses super-resolution network. <sup>*</sup>Results reported from the original paper.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Venue</th><th>FID (FFHQ) &darr;</th><th>FID (FFHQ-C) &darr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>StyleSDF</td><td>CVPR 2022</td><td>11.2<sup>&dagger;</sup></td><td>&mdash;</td></tr>
+          <tr><td>EpiGRAF</td><td>NeurIPS 2022</td><td>9.92</td><td>&mdash;</td></tr>
+          <tr><td>VoxGRAF</td><td>NeurIPS 2022</td><td>9.0</td><td>&mdash;</td></tr>
+          <tr><td>GMPI</td><td>ECCV 2022</td><td>8.29</td><td>&mdash;</td></tr>
+          <tr><td>StyleNeRF</td><td>ICLR 2022</td><td>7.80<sup>&dagger;</sup></td><td>&mdash;</td></tr>
+          <tr><td>EG3D</td><td>CVPR 2022</td><td>4.70<sup>&dagger;</sup></td><td>&mdash;</td></tr>
+          <tr><td>Mimic3D</td><td>ICCV 2023</td><td>5.37</td><td>&mdash;</td></tr>
+          <tr><td>GSM</td><td>CVPR 2024</td><td>28.19</td><td>&mdash;</td></tr>
+          <tr><td>GSGAN</td><td>NeurIPS 2024</td><td>5.60</td><td>5.17</td></tr>
+          <tr><td>GGHead</td><td>SIGGRAPH Asia 2024</td><td>5.15<sup>*</sup></td><td>5.37</td></tr>
+          <tr><td>CGSGAN</td><td>NeurIPS 2025</td><td>4.94</td><td>4.53</td></tr>
+          <tr><td><strong>MVCHead</strong></td><td><strong>Ours</strong></td><td class="cell-highlight"><strong>4.39</strong></td><td class="cell-highlight"><strong>3.94</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:48px;">Perceptual Realism at Extremes (FID<sub>3D</sub>)</h3>
+    <p class="table-subtitle">FID<sub>3D</sub> scores at 512&times;512, with camera poses randomly sampled across a wider range of viewpoints to probe realism at arbitrary angles.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Venue</th><th>FID<sub>3D</sub> (FFHQ) &darr;</th><th>FID<sub>3D</sub> (FFHQ-C) &darr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GSGAN</td><td>NeurIPS 2024</td><td>10.50</td><td>7.68</td></tr>
+          <tr><td>GGHead</td><td>SIGGRAPH Asia 2024</td><td>7.90</td><td>7.78</td></tr>
+          <tr><td>CGSGAN</td><td>NeurIPS 2025</td><td>4.94</td><td>4.53</td></tr>
+          <tr><td><strong>MVCHead</strong></td><td><strong>Ours</strong></td><td class="cell-highlight"><strong>4.39</strong></td><td class="cell-highlight"><strong>3.94</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:48px;">Multi-view Consistency</h3>
+    <p class="table-subtitle">Consistency scores across shape, texture, and geometric axes, averaged over 100 avatars. MVCHead achieves state-of-the-art on five of six metrics; depth error is comparable between the two methods.</p>
+    <div class="table-wrapper wide">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Method</th>
+            <th colspan="2">Shape</th>
+            <th colspan="3">Texture</th>
+            <th>Geometric</th>
+          </tr>
+          <tr>
+            <th>CD &darr;</th>
+            <th>depth &darr;</th>
+            <th>cPSNR &uarr;</th>
+            <th>cSSIM &uarr;</th>
+            <th>cLPIPS &darr;</th>
+            <th>MEt3R &darr;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CGSGAN</td>
+            <td>0.6724</td>
+            <td class="cell-highlight"><strong>6.6624</strong></td>
+            <td>21.852</td>
+            <td>0.7434</td>
+            <td>0.0622</td>
+            <td>0.2814</td>
+          </tr>
+          <tr>
+            <td><strong>MVCHead</strong></td>
+            <td class="cell-highlight"><strong>0.6654</strong></td>
+            <td>6.6649</td>
+            <td class="cell-highlight"><strong>22.082</strong></td>
+            <td class="cell-highlight"><strong>0.7636</strong></td>
+            <td class="cell-highlight"><strong>0.0528</strong></td>
+            <td class="cell-highlight"><strong>0.2620</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- <div class="figure fig-wide" style="margin-top:40px;">
+      <img src="static/images/qualitative.png" alt="Qualitative comparison of MVCHead against prior state-of-the-art methods">
+      <div class="figure-caption"><strong>Figure 3.</strong> Qualitative comparison. MVCHead produces 3D Gaussian heads with sharper textures, more stable identity across views, and finer facial micro-structure (wrinkles, hair wisps, ear rims, lip contours) than prior state-of-the-art methods — despite never observing multi-view or 3D supervision during training.</div>
+    </div> -->
+
+    <h3>Ablation Study</h3>
+    <p class="table-subtitle">Ablations on FFHQ-C at 512&times;512. Each proposed component contributes meaningfully to both realism (FID) and multi-view consistency (MEt3R). The SE(3) Multi-view Critic and HiBiSS are especially critical for cross-view consistency.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Configuration</th><th>FID &darr;</th><th>MEt3R &darr;</th></tr>
+        </thead>
+        <tbody>
+          <tr style="font-weight:600;"><td>Full Model</td><td>3.94</td><td>0.2620</td></tr>
+          <tr><td colspan="3" style="font-style:italic; padding-top:12px;">Loss</td></tr>
+          <tr><td>&nbsp;&nbsp;w/o &Lscr;<sub>adv</sub></td><td colspan="2"><em>training collapse</em></td></tr>
+          <tr><td>&nbsp;&nbsp;w/o &Lscr;<sub>mvc</sub> (SE(3) Critic)</td><td>5.41</td><td>0.3144</td></tr>
+          <tr><td colspan="3" style="font-style:italic; padding-top:12px;">Model Architecture</td></tr>
+          <tr><td>&nbsp;&nbsp;w/o HiSS Block</td><td>5.28</td><td>0.2948</td></tr>
+          <tr><td>&nbsp;&nbsp;w/o HiBiSS Scan</td><td>4.78</td><td>0.2873</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ CITATION ══════════ -->
+<section>
+  <div class="container fade-in">
+    <div class="section-label">Citation</div>
+    <h2>BibTeX</h2>
+    <div class="bibtex-block" id="bibtex">
+      <button class="copy-btn" onclick="copyBibtex()">Copy</button>
+@inproceedings{2026_cvpr_mvchead,
+    title     = {Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation},
+    author    = {Chharia, Aviral and De la Torre, Fernando},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    year      = {2026}
+}</div>
+  </div>
+</section>
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="visit-counter">
+      <!-- Change page_id to: yourusername.yourproject -->
+      <img src="https://visitor-badge.laobi.icu/badge?page_id=humansensinglab.mvchead&left_color=%23444&right_color=%23C41230&left_text=Visitors" alt="Visitors">
+    </div>
+    <p class="footer-legal">
+      Template by <a href="https://seemandhar.github.io/" target="_blank">Seemandhar Jain</a>.
+      Licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+    </p>
+  </div>
+</footer>
+
+
+<!-- PDF Viewer Modal -->
+<div class="pdf-overlay" id="pdfOverlay">
+  <div class="pdf-toolbar">
+    <div class="pdf-title" id="pdfTitle">Paper</div>
+    <div class="pdf-toolbar-actions">
+      <a class="pdf-toolbar-btn" id="pdfDownload" href="#" download>
+        <i class="fas fa-download"></i><span class="btn-label">Download</span>
+      </a>
+      <a class="pdf-toolbar-btn" id="pdfNewTab" href="#" target="_blank">
+        <i class="fas fa-external-link-alt"></i><span class="btn-label">Open in Tab</span>
+      </a>
+      <button class="pdf-toolbar-btn close-btn" onclick="closePDF()" aria-label="Close">&times;</button>
+    </div>
+  </div>
+  <iframe class="pdf-viewer-frame" id="pdfFrame" src=""></iframe>
+</div>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
