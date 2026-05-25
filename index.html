@@ -32,7 +32,7 @@
 <header class="hero">
   <div class="hero-badge">CVPR 2026</div>
   <h1>Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation</h1>
-  <p class="subtitle">3D Head Avatars from Random Internet Images — no 3D, no multi-view, no studio, no view synthesis at any stage of training or inference.</p>
+  <p class="subtitle">3D Head Avatars from just 70K Random Internet Images! No 3D, no multi-view, no studio, no view synthesis at any stage of training or inference.</p>
 
   <!-- Authors -->
   <div class="authors">
@@ -59,14 +59,20 @@
     <a href="#" class="btn btn-primary" onclick="openPDF('static/pdfs/paper.pdf','Main Paper');return false;">
       <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
     </a>
-    <a href="#" class="btn">
+    <!-- <a href="#" class="btn">
       <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
-    </a>
-    <a href="#demo" class="btn">
+    </a> -->
+    <!-- <a href="#demo" class="btn">
       <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
-    </a>
+    </a> -->
+    <!-- <a href="#" class="btn">
+      <span class="icon"><i class="fab fa-x-twitter"></i></span><span>Twitter</span>
+    </a> -->
     <a href="https://github.com/humansensinglab/MVCHead" target="_blank" class="btn">
       <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+    </a>
+    <a href="https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202026/39979.png" target="_blank" class="btn">
+      <span class="icon"><i class="fa fa-comment-alt"></i></span><span>Poster</span>
     </a>
     <a href="#" class="btn btn-disabled">
       <span class="icon"><i class="fas fa-file-alt"></i></span><span>Suppl (Coming Soon)</span>
@@ -109,6 +115,20 @@
   </div>
 </header>
 
+<!-- ══════════ DEMO VIDEO ══════════ -->
+<section id="demo1">
+  <div class="container fade-in">
+    <div class="section-label">Personalized Avatar Synthesis</div>
+    <h2>Teasor Results</h2>
+    <p>Although conditional generation is not the primary focus of this work, MVCHead is sufficiently 
+      structured to support personalized avatar synthesis while preserving Multi-view consistency.</p>
+    <div class="video-container">
+      <video autoplay muted loop playsinline preload="metadata">
+        <source src="static/conditional.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ ABSTRACT ══════════ -->
 <section>
@@ -135,20 +155,6 @@
 </p>
   </div>
 </section>
-
-<!-- ══════════ DEMO VIDEO ══════════
-<section id="demo">
-  <div class="container fade-in">
-    <div class="section-label">Demo</div>
-    <h2>MVCHead in Action</h2>
-    <p>Short description of the demo.</p>
-    <div class="video-container">
-      <video controls playsinline preload="metadata">
-        <source src="static/videos/demo.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-</section> -->
 
 
 <!-- ══════════ MOTIVATION (Q&A) ══════════ -->
@@ -371,6 +377,23 @@
 </section>
 
 
+<!-- ══════════ DEMO VIDEO ══════════ -->
+<section id="demo">
+  <div class="container fade-in">
+    <div class="section-label">Dataset</div>
+    <h2>FaceGS-10K</h2>
+    <p>FaceGS-10K dataset is the first large-scale dataset of ready-to-use 3D Gaussian head assets, independent of any parametric 3D head model. 
+      Each asset contains 240K anisotropic Gaussians and 24 renderings at 512x512, enabling training, benchmarking, and evaluation of 3D-aware 
+      head models.</p>
+    <div class="video-container">
+      <video autoplay muted loop playsinline preload="metadata">
+        <source src="static/FaceGS10K.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
 <!-- ══════════ CITATION ══════════ -->
 <section>
   <div class="container fade-in">
@@ -378,11 +401,13 @@
     <h2>BibTeX</h2>
     <div class="bibtex-block" id="bibtex">
       <button class="copy-btn" onclick="copyBibtex()">Copy</button>
-@inproceedings{2026_cvpr_mvchead,
-    title     = {Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation},
+@InProceedings{Chharia_2026_CVPR,
     author    = {Chharia, Aviral and De la Torre, Fernando},
+    title     = {Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation},
     booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-    year      = {2026}
+    month     = {June},
+    year      = {2026},
+    pages     = {40163-40174}
 }</div>
   </div>
 </section>
