@@ -2,20 +2,58 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="MVCHead generates high-fidelity, multi-view consistent 3D Gaussian head avatars from 
-                                    random 2D internet images alone — no 3D data, multi-view captures, or studio rigs. CVPR 2026.">
-  <meta name="keywords" content="3D Gaussian Head Avatars, Multi-view Consistency, State Space Models, Mamba, MVCHead, 3D Generation, Face Synthesis, CVPR 2026">
+  <meta name="description" content="MVCHead generates high-fidelity, multi-view consistent 3D Gaussian head avatars from random 2D internet images alone — no 3D data, multi-view captures, or studio rigs. CVPR 2026.">
+  <meta name="keywords" content="MVCHead, 3D Gaussian head avatars, multi-view consistency, state space models, Mamba, 3D face generation, 3D head generation, Gaussian splatting, avatar synthesis, CVPR 2026, FaceGS-10K, HiSS, HiBiSS, SE(3) critic">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation (CVPR 2026)</title>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#C41230">
+  <meta name="author" content="Aviral Chharia, Fernando De la Torre">
+  <link rel="canonical" href="https://humansensinglab.github.io/MVCHead/">
 
-  <meta property="og:title" content="MVCHead — Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation">
-  <meta property="og:description" content="3D head avatars from random internet images — no 3D, no multi-view, no studio, no view synthesis. CVPR 2026.">
-  <meta property="og:image" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+
+  <!-- ===== Google Scholar Citation Tags (CRITICAL for academic indexing) ===== -->
+  <meta name="citation_title" content="Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation">
+  <meta name="citation_author" content="Chharia, Aviral">
+  <meta name="citation_author" content="De la Torre, Fernando">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">
+  <meta name="citation_pdf_url" content="https://humansensinglab.github.io/MVCHead/static/pdfs/paper.pdf">
+  <meta name="citation_arxiv_id" content="2605.25220">
+  <meta name="citation_abstract_html_url" content="https://humansensinglab.github.io/MVCHead/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="3D Gaussian Head Avatars; Multi-view Consistency; State Space Models; Mamba; 3D Generation">
+
+  <!-- ===== Open Graph (Facebook, LinkedIn, Slack, Discord) ===== -->
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MVCHead Project Page">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="en_IN">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:locale:alternate" content="en_AU">
+  <meta property="og:title" content="Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation">
+  <meta property="og:description" content="3D head avatars from random internet images — no 3D, no multi-view, no studio, no view synthesis. CVPR 2026.">
   <meta property="og:url" content="https://humansensinglab.github.io/MVCHead/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+  <meta property="og:image" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+  <meta property="og:image:secure_url" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MVCHead: 3D Gaussian head avatars showing fine facial micro-structure">
+  <meta property="article:author" content="Aviral Chharia">
+  <meta property="article:published_time" content="2026-05-23">
+  <meta property="article:section" content="Computer Vision">
+  <meta property="article:tag" content="Computer Graphics">
+  <meta property="article:tag" content="3D Gaussian Splatting">
+  <meta property="article:tag" content="Avatar Generation">
 
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MVCHead: 3D Gaussian Head Avatars 'without' Multi-view Data (CVPR 2026)">
+  <meta name="twitter:description" content="High-fidelity 3D head avatars from random 2D images alone. No 3D supervision, no multi-view, no studio rigs.">
+  <meta name="twitter:image" content="https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg">
+  <meta name="twitter:image:alt" content="MVCHead teaser figure showing generated 3D Gaussian head avatars">
 
   <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,6 +62,56 @@
 
   <!-- Project Styles -->
   <link rel="stylesheet" href="static/css/style.css">
+
+  <link rel="alternate" hreflang="en" href="https://humansensinglab.github.io/MVCHead/">
+  <link rel="alternate" hreflang="x-default" href="https://humansensinglab.github.io/MVCHead/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation",
+  "name": "MVCHead",
+  "abstract": "High-fidelity 3D Gaussian head avatar generation is critical for applications such as AR/VR, telepresence, and digital humans. Existing methods depend on multi-view datasets, 3D captures, or intermediate 2D view synthesis. In contrast, we learn both conditional and unconditional 3D head models from randomly sampled 2D images alone, without using multi-view data, 3D supervision, or intermediate view generation. We introduce MVCHead, a single-shot state space model that enforces multi-view consistency (MVC) directly in the 3D representation while regressing 3D Gaussians under these constraints. At its core, we propose a Hierarchical State Space (HiSS) block that progressively refines Gaussians from coarse to fine, while capturing long-range dependencies. Within each HiSS block, we modify Mamba's standard unidirectional scan with the proposed Hierarchical Bi-directional State Scan (HiBiSS) that aligns recurrence with the axes along which multi-view inconsistencies are strongest. Finally, we design an SE(3) Multi-view Critic that judges whether a set of self-renders arises from a single underlying 3D configuration, rewarding cross-view pixel alignment without observing real multi-view pairs. MVCHead achieves state-of-the-art perceptual quality, surpasses prior methods in both texture and geometric consistency, and maintains comparable shape consistency. To demonstrate scalability, we release FaceGS-10K, the first large-scale dataset of ready-to-use 3D Gaussian head assets for training and evaluation of 3D head models.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Aviral Chharia",
+      "url": "https://aviralchharia.github.io",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Carnegie Mellon University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Fernando De la Torre",
+      "url": "https://www.cs.cmu.edu/~ftorre/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Carnegie Mellon University"
+      }
+    }
+  ],
+  "datePublished": "2026",
+  "publisher": {
+    "@type": "Organization",
+    "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "isPartOf": {
+    "@type": "PublicationEvent",
+    "name": "CVPR 2026"
+  },
+  "url": "https://humansensinglab.github.io/MVCHead/",
+  "image": "https://humansensinglab.github.io/MVCHead/static/images/teaser.jpg",
+  "sameAs": [
+    "https://arxiv.org/abs/2605.25220",
+    "https://github.com/humansensinglab/MVCHead"
+  ],
+  "keywords": "3D Gaussian Head Avatars, Multi-view Consistency, State Space Models, Mamba, 3D Generation"
+}
+</script>
+
 </head>
 
 <body>
@@ -59,9 +147,9 @@
     <a href="#" class="btn btn-primary" onclick="openPDF('static/pdfs/paper.pdf','Main Paper');return false;">
       <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
     </a>
-    <!-- <a href="#" class="btn">
+    <a href="https://arxiv.org/abs/2605.25220" class="btn">
       <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
-    </a> -->
+    </a>
     <!-- <a href="#demo" class="btn">
       <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
     </a> -->
@@ -72,13 +160,21 @@
       <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
     </a>
     <a href="https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202026/39979.png" target="_blank" class="btn">
-      <span class="icon"><i class="fa fa-comment-alt"></i></span><span>Poster</span>
+      <span class="icon"><i class="fa fa-comment-alt"></i></span><span>CVPR Poster</span>
     </a>
+    <a href="#bib" target="_blank" class="btn">
+      <span class="icon"><i class="fa fa-quote-left"></i></span><span>Bibtex</span>
+    </a>
+  </div>
+<p style="line-height: 0;">
+</p>
+</p>
+  <div class="btn-row">
     <a href="#" class="btn btn-disabled">
       <span class="icon"><i class="fas fa-file-alt"></i></span><span>Suppl (Coming Soon)</span>
     </a>
     <a href="#" class="btn btn-disabled">
-      <span class="icon"><i class="fas fa-database"></i></span><span>Dataset (Coming Soon)</span>
+      <span class="icon"><i class="fas fa-database"></i></span><span>Dataset (Stay Tuned)</span>
     </a>
   </div>
 
@@ -119,7 +215,7 @@
 <section id="demo1">
   <div class="container fade-in">
     <div class="section-label">Personalized Avatar Synthesis</div>
-    <h2>Teasor Results</h2>
+    <h2>Teaser Results</h2>
     <p>Although conditional generation is not the primary focus of this work, MVCHead is sufficiently 
       structured to support personalized avatar synthesis while preserving Multi-view consistency.</p>
     <div class="video-container">
@@ -139,8 +235,8 @@
       telepresence, and digital humans. Existing methods depend on multi-view datasets, 3D captures, or 
       intermediate 2D view synthesis. In contrast, we learn both conditional and unconditional 3D head 
       models from randomly sampled 2D images alone, without using multi-view data, 3D supervision, 
-      or intermediate view generation. We introduce <strong>MVCHead</strong>, a single-shot state space model that 
-      enforces multi-view consistency (MVC) directly in the 3D representation while regressing 3D 
+      or intermediate view generation. We introduce <strong>MVCHead</strong>, a single-shot state space 
+      model that enforces multi-view consistency (MVC) directly in the 3D representation while regressing 3D 
       Gaussians under these constraints. At its core, we propose a Hierarchical State Space (HiSS) 
       block that progressively refines Gaussians from coarse to fine, while capturing long-range 
       dependencies. Within each HiSS block, we modify Mamba's standard unidirectional scan with the 
@@ -150,8 +246,8 @@
       rewarding cross-view pixel alignment without observing real multi-view pairs. MVCHead achieves 
       state-of-the-art perceptual quality, surpasses prior methods in both texture and geometric 
       consistency, and maintains comparable shape consistency. To demonstrate scalability, we release 
-      <strong>FaceGS-10K</strong>, the first large-scale dataset of ready-to-use 3D Gaussian head assets for training 
-      and evaluation of 3D head models.
+      <strong>FaceGS-10K</strong>, the first large-scale dataset of ready-to-use 3D Gaussian head assets 
+      for training and evaluation of 3D head models.
 </p>
   </div>
 </section>
@@ -387,27 +483,27 @@
       head models.</p>
     <div class="video-container">
       <video autoplay muted loop playsinline preload="metadata">
-        <source src="static/FaceGS10K.mp4" type="video/mp4">
+        <source src="static/FaceGS10K-samples.mp4" type="video/mp4">
       </video>
     </div>
   </div>
 </section>
 
-
 <!-- ══════════ CITATION ══════════ -->
-<section>
+<section id="bib">
   <div class="container fade-in">
     <div class="section-label">Citation</div>
     <h2>BibTeX</h2>
     <div class="bibtex-block" id="bibtex">
       <button class="copy-btn" onclick="copyBibtex()">Copy</button>
-@InProceedings{Chharia_2026_CVPR,
-    author    = {Chharia, Aviral and De la Torre, Fernando},
-    title     = {Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation},
-    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-    month     = {June},
-    year      = {2026},
-    pages     = {40163-40174}
+@misc{chharia2026multiviewconsistent3dgaussian,
+      title={Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation}, 
+      author={Aviral Chharia and Fernando De la Torre},
+      year={2026},
+      eprint={2605.25220},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2605.25220}, 
 }</div>
   </div>
 </section>
