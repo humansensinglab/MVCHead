@@ -77,3 +77,67 @@ var observer = new IntersectionObserver(
 document.querySelectorAll('.fade-in').forEach(function (el) {
   observer.observe(el);
 });
+
+
+(() => {
+  const elImg = document.querySelector("#imgSource");
+  const elMag = document.querySelector("#magnifier");
+  const elMagImg = document.querySelector("#magImg");
+  if (!elImg || !elMag || !elMagImg) return;
+
+  const zoom = 2.5;
+  let radius = elMag.offsetWidth / 2;
+  let rect = null;
+  let lastEvt = null;
+  let raf = 0;
+
+  function syncRectAndSource() {
+    rect = elImg.getBoundingClientRect();
+    radius = elMag.offsetWidth / 2;
+    elMagImg.style.width  = rect.width + "px";
+    elMagImg.style.height = rect.height + "px";
+    const src = elImg.currentSrc || elImg.src;
+    if (elMagImg.src !== src) elMagImg.src = src;
+  }
+
+  function tick() {
+    raf = 0;
+    if (!lastEvt || !rect) return;
+    const cx = lastEvt.clientX, cy = lastEvt.clientY;
+    const x = cx - rect.left;
+    const y = cy - rect.top;
+
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+      elMag.style.transform = "translate3d(-9999px, -9999px, 0)";
+      return;
+    }
+
+    elMag.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    elMagImg.style.transform =
+      `translate3d(${radius}px, ${radius}px, 0) ` +
+      `scale(${zoom}) ` +
+      `translate3d(${-x}px, ${-y}px, 0)`;
+  }
+
+  function onMove(e) {
+    lastEvt = e;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function onResizeOrScroll() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { syncRectAndSource(); tick(); });
+  }
+
+  document.addEventListener("pointermove", onMove, { passive: true });
+  document.addEventListener("pointerdown", onMove, { passive: true });
+
+  elImg.addEventListener("pointerleave", () => {
+    elMag.style.transform = "translate3d(-9999px, -9999px, 0)";
+  }, { passive: true });
+  window.addEventListener("resize", onResizeOrScroll, { passive: true });
+  window.addEventListener("scroll",  onResizeOrScroll, { passive: true });
+
+  if (elImg.complete) syncRectAndSource();
+  else elImg.addEventListener("load", syncRectAndSource);
+})();

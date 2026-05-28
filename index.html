@@ -11,8 +11,6 @@
   <meta name="author" content="Aviral Chharia, Fernando De la Torre">
   <link rel="canonical" href="https://humansensinglab.github.io/MVCHead/">
 
-
-  <!-- ===== Google Scholar Citation Tags (CRITICAL for academic indexing) ===== -->
   <meta name="citation_title" content="Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation">
   <meta name="citation_author" content="Chharia, Aviral">
   <meta name="citation_author" content="De la Torre, Fernando">
@@ -24,7 +22,6 @@
   <meta name="citation_language" content="en">
   <meta name="citation_keywords" content="3D Gaussian Head Avatars; Multi-view Consistency; State Space Models; Mamba; 3D Generation">
 
-  <!-- ===== Open Graph (Facebook, LinkedIn, Slack, Discord) ===== -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MVCHead Project Page">
   <meta property="og:locale" content="en_US">
@@ -48,7 +45,6 @@
   <meta property="article:tag" content="3D Gaussian Splatting">
   <meta property="article:tag" content="Avatar Generation">
 
-  <!-- ===== Twitter / X ===== -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MVCHead: 3D Gaussian Head Avatars 'without' Multi-view Data (CVPR 2026)">
   <meta name="twitter:description" content="High-fidelity 3D head avatars from random 2D images alone. No 3D supervision, no multi-view, no studio rigs.">
@@ -180,14 +176,22 @@
 
   <!-- TL;DR -->
   <div class="tldr">
-    <strong>TL;DR</strong> &mdash; MVCHead generates high-fidelity, multi-view consistent 3D Gaussian head avatars from random 2D images alone in a real time single forward pass, without any 3D supervision, multi-view captures, studio rigs, or intermediate view synthesis.
+    <strong>TL;DR</strong> &mdash; High-fidelity, multi-view consistent 3D Gaussian head avatar generation in a minimal resource setting - from 70K images in a real time single forward pass, without any 3D supervision, multi-view captures, studio rigs, or intermediate view synthesis.
   </div>
 
   <!-- Teaser -->
   <div class="figure fig-medium" style="margin-top:48px;">
-    <img src="static/images/teaser.jpg" alt="Method overview">
-    <div class="figure-caption"><strong>Figure 1.</strong> The generated Gaussian heads by MVCHead capture complex textures and fine facial 
-      micro-structure, including wrinkles, hair wisps, ear rims, lip contours, skin blemishes, eyes, and accessories.</div>
+    <div style="position: relative; width: 100%;">
+      <img id="imgSource" src="static/images/teaser.jpg" alt="Method overview"
+          style="width: 100%; height: auto; display: block;">
+      <div id="magnifier">
+        <img id="magImg" alt="" aria-hidden="true">
+      </div>
+    </div>
+    <div class="figure-caption">
+      <strong>Figure 1.</strong> The generated Gaussian heads by MVCHead capture complex textures and fine facial micro-structure, including wrinkles, hair wisps, ear rims, lip contours, skin blemishes, eyes, and accessories.
+      <span style="font-style:italic;">(Hover to magnify.)</span>
+    </div>
   </div>
 
   <!-- Stats -->
@@ -210,21 +214,6 @@
     </div>
   </div>
 </header>
-
-<!-- ══════════ DEMO VIDEO ══════════ -->
-<section id="demo1">
-  <div class="container fade-in">
-    <div class="section-label">Personalized Avatar Synthesis</div>
-    <h2>Teaser Results</h2>
-    <p>Although conditional generation is not the primary focus of this work, MVCHead is sufficiently 
-      structured to support personalized avatar synthesis while preserving Multi-view consistency.</p>
-    <div class="video-container">
-      <video autoplay muted loop playsinline preload="metadata">
-        <source src="static/conditional.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-</section>
 
 <!-- ══════════ ABSTRACT ══════════ -->
 <section>
@@ -291,11 +280,24 @@
   </div>
 </section>
 
-
+<!-- ══════════ DEMO VIDEO ══════════ -->
+<section id="demo1">
+  <div class="container fade-in">
+    <div class="section-label">Teaser Results</div>
+    <h2>Personalized Avatar Synthesis</h2>
+    <p>Although conditional generation is not the primary focus of this work, MVCHead is sufficiently 
+      structured to support personalized avatar synthesis while preserving Multi-view consistency.</p>
+    <div class="video-container">
+      <video autoplay muted loop playsinline preload="metadata">
+        <source src="static/conditional.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ KEY CONTRIBUTIONS ══════════ -->
 <section>
-  <div class="container-wide fade-in">
+  <div class="container fade-in">
     <div class="section-label">Key Contributions</div>
     <h2>What We Contribute</h2>
     <div class="accent-cards">
@@ -319,7 +321,7 @@
 
 <!-- ══════════ METHOD ══════════ -->
 <section>
-  <div class="container-wide fade-in">
+  <div class="container fade-in">
     <div class="section-label">Method</div>
     <h2>Pipeline Overview</h2>
     <p>MVCHead takes a latent code and produces a complete set of 3D Gaussians in a single forward pass. 
@@ -358,10 +360,10 @@
 
 <!-- ══════════ RESULTS ══════════ -->
 <section>
-  <div class="container-wide fade-in">
-    <div class="section-label">Results</div>
-    <h2>Experiments and Results</h2>
-    <p>We train MVCHead independently on FFHQ and FFHQ-C following the established experimental protocol, and benchmark against state-of-the-art generative 3D head models. We report perceptual realism (FID, FID<sub>3D</sub>) and three axes of multi-view consistency: shape, texture, and geometric, adapting metrics from MVGBench and MEt3R to provide the first comprehensive quantitative MVC assessment for 3D head avatars.</p>
+  <div class="container fade-in">
+    <div class="section-label">Experiments and Results</div>
+    <h2>Comparison to Prior Art</h2>
+    <p>Following previous works, we train MVCHead independently on FFHQ and FFHQ-C datasets, and benchmark against state-of-the-art generative 3D head models. We report perceptual realism (FID, FID<sub>3D</sub>) and three axes of multi-view consistency: shape, texture, and geometric, adapting metrics from MVGBench and MEt3R to provide the first comprehensive quantitative MVC assessment for 3D head avatars.</p>
 
     <h3>Perceptual Realism (FID)</h3>
     <p class="table-subtitle">Comparison of FID scores at 512&times;512 resolution. MVCHead achieves state-of-the-art on both benchmarks despite operating in the minimal-resource setting. <sup>&dagger;</sup>Uses super-resolution network. <sup>*</sup>Results reported from the original paper.</p>
@@ -445,30 +447,6 @@
         </tbody>
       </table>
     </div>
-
-    <!-- <div class="figure fig-wide" style="margin-top:40px;">
-      <img src="static/images/qualitative.png" alt="Qualitative comparison of MVCHead against prior state-of-the-art methods">
-      <div class="figure-caption"><strong>Figure 3.</strong> Qualitative comparison. MVCHead produces 3D Gaussian heads with sharper textures, more stable identity across views, and finer facial micro-structure (wrinkles, hair wisps, ear rims, lip contours) than prior state-of-the-art methods — despite never observing multi-view or 3D supervision during training.</div>
-    </div> -->
-
-    <h3>Ablation Study</h3>
-    <p class="table-subtitle">Ablations on FFHQ-C at 512&times;512. Each proposed component contributes meaningfully to both realism (FID) and multi-view consistency (MEt3R). The SE(3) Multi-view Critic and HiBiSS are especially critical for cross-view consistency.</p>
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr><th>Configuration</th><th>FID &darr;</th><th>MEt3R &darr;</th></tr>
-        </thead>
-        <tbody>
-          <tr style="font-weight:600;"><td>Full Model</td><td>3.94</td><td>0.2620</td></tr>
-          <tr><td colspan="3" style="font-style:italic; padding-top:12px;">Loss</td></tr>
-          <tr><td>&nbsp;&nbsp;w/o &Lscr;<sub>adv</sub></td><td colspan="2"><em>training collapse</em></td></tr>
-          <tr><td>&nbsp;&nbsp;w/o &Lscr;<sub>mvc</sub> (SE(3) Critic)</td><td>5.41</td><td>0.3144</td></tr>
-          <tr><td colspan="3" style="font-style:italic; padding-top:12px;">Model Architecture</td></tr>
-          <tr><td>&nbsp;&nbsp;w/o HiSS Block</td><td>5.28</td><td>0.2948</td></tr>
-          <tr><td>&nbsp;&nbsp;w/o HiBiSS Scan</td><td>4.78</td><td>0.2873</td></tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 </section>
 
@@ -496,15 +474,15 @@
     <h2>BibTeX</h2>
     <div class="bibtex-block" id="bibtex">
       <button class="copy-btn" onclick="copyBibtex()">Copy</button>
-@misc{chharia2026multiviewconsistent3dgaussian,
-      title={Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation}, 
-      author={Aviral Chharia and Fernando De la Torre},
-      year={2026},
-      eprint={2605.25220},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2605.25220}, 
-}</div>
+      @misc{chharia2026multiviewconsistent3dgaussian,
+        title={Multi-view Consistent 3D Gaussian Head Avatars 'without' Multi-view Generation}, 
+        author={Aviral Chharia and Fernando De la Torre},
+        year={2026},
+        eprint={2605.25220},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2605.25220}, 
+      }</div>
   </div>
 </section>
 
@@ -517,8 +495,7 @@
       <img src="https://visitor-badge.laobi.icu/badge?page_id=humansensinglab.mvchead&left_color=%23444&right_color=%23C41230&left_text=Visitors" alt="Visitors">
     </div>
     <p class="footer-legal">
-      Template by <a href="https://seemandhar.github.io/" target="_blank">Seemandhar Jain</a>.
-      Licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+      This website is built on Template by <a href="https://seemandhar.github.io/" target="_blank">Seemandhar Jain</a>.
     </p>
   </div>
 </footer>

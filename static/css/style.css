@@ -176,7 +176,7 @@ body {
 /* ════════════════════════════════════════
    SECTIONS & LAYOUT
    ════════════════════════════════════════ */
-section { padding: 64px 24px; }
+section { padding: 48px 24px; }
 section:nth-child(even) {
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -308,32 +308,32 @@ p.secondary { color: var(--color-text-secondary); }
 .table-wrapper {
   overflow-x: auto;
   max-width: 580px;
-  margin: 28px auto;
+  margin: 20px auto;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--color-surface);
 }
 .table-wrapper.wide {
-  max-width: 880px;
+  max-width: 780px;
 }
 
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
 thead { background: #f8f9fb; }
 
 th {
-  padding: 12px 16px;
+  padding: 6px 14px;
   text-align: left;
   font-weight: 600;
   font-size: 13px;
   color: var(--color-text-secondary);
-  border-bottom: 2px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }
 
-td { padding: 10px 16px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+td { padding: 6px 14px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
 tr:last-child td { border-bottom: none; }
 
-.table-title    { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.table-title    { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .table-subtitle { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 16px; }
 .cell-check     { color: var(--color-success); font-weight: 700; }
 .cell-fail      { color: var(--color-fail); font-weight: 700; }
@@ -392,11 +392,6 @@ tr:last-child td { border-bottom: none; }
 .accent-card p  { font-size: 13.5px; color: var(--color-text-secondary); margin-bottom: 0; line-height: 1.5; }
 
 
-
-
-
-
-
 /* ════════════════════════════════════════
    Q&A BLOCKS
    ════════════════════════════════════════ */
@@ -424,9 +419,51 @@ tr:last-child td { border-bottom: none; }
   line-height: 1.6;
 }
 
+/* ════════════════════════════════════════
+   MAGNIFIER
+   ════════════════════════════════════════ */
 
+#magnifier {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  margin-top: -110px;   /* must equal -width/2 */
+  margin-left: -110px;  /* must equal -height/2 */
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  z-index: 9999;
+  will-change: transform;
+  transform: translate3d(-9999px, -9999px, 0); /* hidden until first move */
+  background: #fff;
+}
 
+#magnifier img {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform-origin: 0 0 !important;
 
+  max-width: none !important;
+  min-width: 0 !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  object-fit: fill !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  pointer-events: none !important;
+  will-change: transform;
+}
+
+#imgSource {
+  cursor: crosshair;
+}
 
 /* ════════════════════════════════════════
    BIBTEX
@@ -435,10 +472,10 @@ tr:last-child td { border-bottom: none; }
   background: var(--color-code-bg);
   border: 1px solid var(--color-border);
   border-radius: 10px;
-  padding: 24px 28px;
+  padding: 16px 20px;
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 11px;
+  line-height: 1.45;
   overflow-x: auto;
   position: relative;
   white-space: pre-wrap;
@@ -447,13 +484,13 @@ tr:last-child td { border-bottom: none; }
 
 .copy-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 8px;
+  right: 8px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  padding: 6px 14px;
-  font-size: 12px;
+  padding: 4px 10px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -586,7 +623,7 @@ footer a:hover { text-decoration: underline; }
    ════════════════════════════════════════ */
 @media (max-width: 640px) {
   .hero { padding: 48px 16px 40px; }
-  section { padding: 40px 16px; }
+  section { padding: 32px 16px; }
   .stats-row { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .card-grid, .accent-cards { grid-template-columns: 1fr; }
   th, td { padding: 8px 10px; font-size: 13px; }
@@ -607,7 +644,7 @@ footer a:hover { text-decoration: underline; }
   }
 
   .tldr { padding: 20px; font-size: 15px; margin-left: -4px; margin-right: -4px; }
-  .bibtex-block { padding: 16px; font-size: 12px; }
+  .bibtex-block { padding: 12px; font-size: 10.5px; line-height: 1.4; }
   .btn-row { gap: 8px; }
   .btn { padding: 8px 14px; font-size: 13px; }
   .authors { gap: 4px 16px; font-size: 15px; }
